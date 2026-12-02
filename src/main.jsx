@@ -4,6 +4,7 @@ import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
 import { store, persistor } from './store/index.js';
 import App from './App.jsx';
+import './design-system/tokens/tokens.css';
 import './index.css';
 
 createRoot(document.getElementById('root')).render(
