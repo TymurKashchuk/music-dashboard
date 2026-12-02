@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Button, Card } from '../../design-system';
 
 function Counter({ initialValue = 0, title = 'Лічильник прослуховувань' }) {
     const [count, setCount] = useState(initialValue);
@@ -16,7 +17,7 @@ function Counter({ initialValue = 0, title = 'Лічильник прослух�
     }
 
     return (
-        <div className="widget">
+        <Card>
             <h3>{title}</h3>
             <p className="widget-desc">Локальний стан через useState</p>
 
@@ -24,31 +25,31 @@ function Counter({ initialValue = 0, title = 'Лічильник прослух�
                 <span className="counter-value">{count}</span>
 
                 <div className="counter-buttons">
-                    <button
-                        type="button"
+                    <Button
+                        size="sm"
                         onClick={handleDecrement}
                         disabled={count === 0}
                         aria-label="Зменшити"
                     >
                         −
-                    </button>
-                    <button
-                        type="button"
+                    </Button>
+                    <Button
+                        size="sm"
                         onClick={handleReset}
                         disabled={count === initialValue}
                     >
                         Скинути
-                    </button>
-                    <button
-                        type="button"
+                    </Button>
+                    <Button
+                        size="sm"
                         onClick={handleIncrement}
                         aria-label="Збільшити"
                     >
                         +
-                    </button>
+                    </Button>
                 </div>
             </div>
-        </div>
+        </Card>
     );
 }
 

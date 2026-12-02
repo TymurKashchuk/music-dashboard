@@ -1,0 +1,167 @@
+:root {
+    --palette-white: #ffffff;
+    --palette-black: #000000;
+
+    --palette-gray-50: #f5f6f8;
+    --palette-gray-100: #f6f8fa;
+    --palette-gray-150: #f1f3f5;
+    --palette-gray-200: #e9ecef;
+    --palette-gray-250: #e2e5ea;
+    --palette-gray-300: #dee2e6;
+    --palette-gray-350: #d0d7de;
+    --palette-gray-400: #ced4da;
+    --palette-gray-500: #a0a0a0;
+    --palette-gray-550: #666666;
+    --palette-gray-600: #606770;
+    --palette-gray-650: #57606a;
+    --palette-gray-700: #495057;
+    --palette-gray-750: #3e3e3e;
+    --palette-gray-800: #383838;
+    --palette-gray-825: #333333;
+    --palette-gray-850: #2e2e2e;
+    --palette-gray-875: #2a2a2a;
+    --palette-gray-900: #242424;
+    --palette-gray-925: #1e1e1e;
+    --palette-gray-950: #121212;
+
+    --palette-slate-900: #1a1a1a;
+    --palette-slate-800: #212529;
+    --palette-slate-700: #24292f;
+    --palette-gray-light-text: #e0e0e0;
+
+    --palette-green-400: #1fdf64;
+    --palette-green-500: #1ed760;
+    --palette-green-700: #1a7f37;
+    --palette-green-800: #15692d;
+
+    --palette-red-50: #ffebee;
+    --palette-red-200: #ef9a9a;
+    --palette-red-300: #ff8a80;
+    --palette-red-400: #ff5252;
+    --palette-red-600: #c62828;
+    --palette-red-700: #b3261e;
+    --palette-red-900: #4a2828;
+    --palette-red-950: #241414;
+
+    --palette-blue-300: #79b8ff;
+    --palette-blue-400: #4da6ff;
+    --palette-blue-600: #0969da;
+    --palette-blue-700: #0550ae;
+
+    --space-0-5: 2px;
+    --space-1: 4px;
+    --space-1-5: 6px;
+    --space-2: 8px;
+    --space-2-5: 10px;
+    --space-3: 12px;
+    --space-3-5: 14px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+
+    --radius-xs: 3px;
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-full: 9999px;
+
+    --font-family-base: Arial, sans-serif;
+    --font-size-2xs: 11px;
+    --font-size-xs: 12px;
+    --font-size-sm: 13px;
+    --font-size-md: 14px;
+    --font-size-base: 15px;
+    --font-size-lg: 16px;
+    --font-size-xl: 24px;
+    --font-size-2xl: 26px;
+    --font-size-3xl: 32px;
+
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    --line-height-base: 1.5;
+
+    --transition-fast: 0.15s ease;
+    --transition-base: 0.2s ease;
+
+    --container-max-width: 900px;
+
+    --color-bg: var(--palette-gray-950);
+    --color-surface: var(--palette-gray-925);
+    --color-surface-subtle: var(--palette-gray-900);
+    --color-control: var(--palette-gray-875);
+    --color-control-hover: var(--palette-gray-800);
+
+    --color-border: var(--palette-gray-850);
+    --color-border-subtle: var(--palette-gray-825);
+    --color-border-strong: var(--palette-gray-750);
+
+    --color-text: var(--palette-white);
+    --color-text-secondary: var(--palette-gray-light-text);
+    --color-text-muted: var(--palette-gray-500);
+    --color-text-placeholder: var(--palette-gray-550);
+
+    --color-primary: var(--palette-green-500);
+    --color-primary-hover: var(--palette-green-400);
+    --color-on-primary: var(--palette-gray-950);
+    --color-primary-soft: rgba(30, 215, 96, 0.12);
+    --color-primary-soft-hover: rgba(30, 215, 96, 0.22);
+
+    --color-danger: var(--palette-red-300);
+    --color-danger-solid: var(--palette-red-700);
+    --color-danger-field: var(--palette-red-400);
+    --color-danger-bg: var(--palette-red-950);
+    --color-danger-border: var(--palette-red-700);
+    --color-danger-border-subtle: var(--palette-red-900);
+    --color-on-danger: var(--palette-white);
+
+    --color-link: var(--palette-blue-400);
+    --color-link-hover: var(--palette-blue-300);
+
+    --shadow-sm: none;
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+    --focus-ring-primary: 0 0 0 2px rgba(30, 215, 96, 0.2);
+    --focus-ring-danger: 0 0 0 2px rgba(255, 82, 82, 0.2);
+}
+
+[data-theme="light"] {
+    --color-bg: var(--palette-gray-50);
+    --color-surface: var(--palette-white);
+    --color-surface-subtle: var(--palette-gray-100);
+    --color-control: var(--palette-gray-200);
+    --color-control-hover: var(--palette-gray-300);
+
+    --color-border: var(--palette-gray-250);
+    --color-border-subtle: var(--palette-gray-350);
+    --color-border-strong: var(--palette-gray-400);
+
+    --color-text: var(--palette-slate-900);
+    --color-text-secondary: var(--palette-slate-700);
+    --color-text-muted: var(--palette-gray-650);
+    --color-text-placeholder: var(--palette-gray-500);
+
+    --color-primary: var(--palette-green-700);
+    --color-primary-hover: var(--palette-green-800);
+    --color-on-primary: var(--palette-white);
+    --color-primary-soft: rgba(26, 127, 55, 0.1);
+    --color-primary-soft-hover: rgba(26, 127, 55, 0.18);
+
+    --color-danger: var(--palette-red-600);
+    --color-danger-solid: var(--palette-red-600);
+    --color-danger-field: var(--palette-red-600);
+    --color-danger-bg: var(--palette-red-50);
+    --color-danger-border: var(--palette-red-200);
+    --color-danger-border-subtle: var(--palette-red-200);
+    --color-on-danger: var(--palette-white);
+
+    --color-link: var(--palette-blue-600);
+    --color-link-hover: var(--palette-blue-700);
+
+    --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.12);
+    --focus-ring-primary: 0 0 0 2px rgba(26, 127, 55, 0.2);
+    --focus-ring-danger: 0 0 0 2px rgba(198, 40, 40, 0.2);
+}

@@ -1,0 +1,43 @@
+.ds-select {
+    font-family: var(--font-family-base);
+    background-color: var(--color-surface-subtle);
+    color: var(--color-text);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    outline: none;
+    cursor: pointer;
+    transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.ds-select--full {
+    width: 100%;
+}
+
+.ds-select--sm {
+    padding: var(--space-1-5) var(--space-2-5);
+    font-size: var(--font-size-sm);
+}
+
+.ds-select--md {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--font-size-md);
+}
+
+.ds-select:focus {
+    border-color: var(--color-primary);
+    box-shadow: var(--focus-ring-primary);
+}
+
+.ds-select--error {
+    border-color: var(--color-danger-field);
+}
+
+.ds-select--error:focus {
+    border-color: var(--color-danger-field);
+    box-shadow: var(--focus-ring-danger);
+}
+
+.ds-select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

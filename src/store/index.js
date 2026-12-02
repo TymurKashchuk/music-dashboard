@@ -9,7 +9,7 @@ import {
     PURGE,
     REGISTER,
 } from 'redux-persist';
-import storage from 'redux-persist/lib/storage';
+import storage from 'redux-persist/es/storage';
 import themeReducer from './slices/themeSlice.js';
 import filtersReducer from './slices/filtersSlice.js';
 import favoritesReducer from './slices/favoritesSlice.js';

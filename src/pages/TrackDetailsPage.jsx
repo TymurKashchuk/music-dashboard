@@ -1,5 +1,6 @@
 import { useParams, Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
+import { Badge, Button, Card, StatusMessage } from '../design-system';
 import { useTrack } from '../hooks/useTracks.js';
 import { formatDuration } from '../utils/formatters.js';
 import { HeartIcon } from '../assets/icons.jsx';
@@ -21,34 +22,35 @@ function TrackDetailsPage() {
             </div>
 
             {isLoading && (
-                <div className="widget status-box">
-                    <p>Завантаження інформації про трек #{id}...</p>
-                </div>
+                <StatusMessage
+                    status="loading"
+                    title={`Завантаження інформації про трек #${id}...`}
+                />
             )}
 
             {isError && (
-                <div className="widget status-box error">
-                    <p>Помилка завантаження: {error}</p>
-                    <p className="status-tip">
-                        Перевірте правильність ID та з'єднання з Інтернетом.
-                    </p>
-                </div>
+                <StatusMessage
+                    status="error"
+                    title={`Помилка завантаження: ${error}`}
+                    description="Перевірте правильність ID та з'єднання з Інтернетом."
+                />
             )}
 
             {isEmpty && (
-                <div className="widget status-box error">
-                    <p>Трек з ID «{id}» не знайдено у базі Jamendo.</p>
-                    <p className="status-tip">
-                        Можливо, трек було видалено або ID вказано з помилкою.
-                    </p>
-                    <Link to="/" className="btn-back" style={{ marginTop: '12px' }}>
-                        Повернутися до списку
-                    </Link>
-                </div>
+                <StatusMessage
+                    status="error"
+                    title={`Трек з ID «${id}» не знайдено у базі Jamendo.`}
+                    description="Можливо, трек було видалено або ID вказано з помилкою."
+                    action={
+                        <Button as={Link} to="/" variant="secondary">
+                            Повернутися до списку
+                        </Button>
+                    }
+                />
             )}
 
             {isSuccess && track && (
-                <div className="widget track-details-card">
+                <Card className="track-details-card">
                     <div className="track-details-header">
                         {track.image && (
                             <img
@@ -59,7 +61,7 @@ function TrackDetailsPage() {
                         )}
 
                         <div className="track-details-info">
-                            <span className="kpi-tag">{track.genre}</span>
+                            <Badge size="md">{track.genre}</Badge>
                             <h2 className="track-details-title">{track.title}</h2>
                             <p className="track-details-artist">
                                 Виконавець: <strong>{track.artist}</strong>
@@ -77,47 +79,49 @@ function TrackDetailsPage() {
                     </div>
 
                     {track.audio && (
-                        <div className="track-player-box">
+                        <Card variant="subtle" padding="sm">
                             <h4 className="track-player-heading">Прослухати трек:</h4>
                             <audio controls src={track.audio} className="track-audio-element">
                                 Ваш браузер не підтримує аудіоплеєр.
                             </audio>
-                        </div>
+                        </Card>
                     )}
 
                     <div className="track-details-actions">
-                        <button
-                            type="button"
+                        <Button
+                            variant="secondary"
+                            active={isFavorite}
                             onClick={() => dispatch(toggleFavorite(track.id))}
-                            className={`btn-action ${isFavorite ? 'btn-favorite-active' : 'btn-secondary'}`}
                         >
                             <HeartIcon filled={isFavorite} />
                             <span>{isFavorite ? 'В обраному' : 'Додати в обране'}</span>
-                        </button>
+                        </Button>
 
                         {track.audiodownload && (
-                            <a
+                            <Button
+                                as="a"
                                 href={track.audiodownload}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="btn-action btn-download"
+                                variant="primary"
                             >
                                 Завантажити MP3
-                            </a>
+                            </Button>
                         )}
 
                         {track.shareUrl && (
-                            <a
+                            <Button
+                                as="a"
                                 href={track.shareUrl}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="btn-action btn-secondary"
+                                variant="secondary"
                             >
                                 Сторінка на Jamendo
-                            </a>
+                            </Button>
                         )}
                     </div>
-                </div>
+                </Card>
             )}
         </div>
     );

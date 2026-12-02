@@ -25,57 +25,6 @@ export function DurationIcon() {
     );
 }
 
-export function SortIcon({ active, direction }) {
-    if (!active) {
-        return (
-            <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                style={{ opacity: 0.35, verticalAlign: 'middle', marginLeft: '4px' }}
-            >
-                <path d="M7 15l5 5 5-5" />
-                <path d="M7 9l5-5 5 5" />
-            </svg>
-        );
-    }
-
-    return direction === 'asc' ? (
-        <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#1ed760"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            style={{ verticalAlign: 'middle', marginLeft: '4px' }}
-        >
-            <path d="M18 15l-6-6-6 6" />
-        </svg>
-    ) : (
-        <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#1ed760"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            style={{ verticalAlign: 'middle', marginLeft: '4px' }}
-        >
-            <path d="M6 9l6 6 6-6" />
-        </svg>
-    );
-}
-
 export function HeartIcon({ filled = false }) {
     return (
         <svg

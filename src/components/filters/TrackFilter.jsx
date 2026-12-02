@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { useDispatch, useSelector } from 'react-redux';
+import { Button, Card, FormField, Input, Select, Spinner } from '../../design-system';
 import {
     INITIAL_FILTERS,
     resetFilters,
@@ -18,6 +19,12 @@ const AVAILABLE_GENRES = [
     { value: 'classical', label: 'Classical' },
     { value: 'metal', label: 'Metal' },
     { value: 'acoustic', label: 'Acoustic' },
+];
+
+const LIMIT_OPTIONS = [
+    { value: 10, label: '10 треків' },
+    { value: 20, label: '20 треків' },
+    { value: 50, label: '50 треків' },
 ];
 
 const SORT_OPTIONS = [
@@ -60,7 +67,7 @@ function TrackFilter({ isLoading = false }) {
     };
 
     return (
-        <div className="widget filter-panel">
+        <Card className="filter-panel">
             <div className="filter-header">
                 <div>
                     <h3>Панель пошуку та фільтрації</h3>
@@ -69,25 +76,28 @@ function TrackFilter({ isLoading = false }) {
                     </p>
                 </div>
 
-                <button
-                    type="button"
-                    className="btn-reset"
+                <Button
+                    variant="danger"
                     onClick={handleReset}
                     title="Скинути всі фільтри до початкових"
                 >
                     Скинути фільтри
-                </button>
+                </Button>
             </div>
 
             <div className="filter-controls">
-                <div className="filter-group filter-search">
-                    <label htmlFor="search-input">Пошук треку:</label>
-                    <input
+                <FormField
+                    label="Пошук треку:"
+                    htmlFor="search-input"
+                    error={errors.search?.message}
+                    className="filter-search"
+                >
+                    <Input
                         id="search-input"
                         type="text"
                         placeholder="Введіть назву треку..."
                         autoComplete="off"
-                        className={errors.search ? 'input-error' : ''}
+                        error={Boolean(errors.search)}
                         {...register('search', {
                             maxLength: {
                                 value: 40,
@@ -97,58 +107,40 @@ function TrackFilter({ isLoading = false }) {
                                 !/[<>{}]/.test(val) || 'Заборонені спецсимволи (<, >, {, })',
                         })}
                     />
-                    {errors.search && (
-                        <span className="field-error">{errors.search.message}</span>
-                    )}
-                </div>
+                </FormField>
 
-                <div className="filter-group">
-                    <label htmlFor="genre-select">Жанр:</label>
-                    <select
+                <FormField label="Жанр:" htmlFor="genre-select">
+                    <Select
                         id="genre-select"
+                        options={AVAILABLE_GENRES}
                         {...register('genre')}
-                    >
-                        {AVAILABLE_GENRES.map((g) => (
-                            <option key={g.value} value={g.value}>
-                                {g.label}
-                            </option>
-                        ))}
-                    </select>
-                </div>
+                    />
+                </FormField>
 
-                <div className="filter-group">
-                    <label htmlFor="limit-select">Кількість:</label>
-                    <select
+                <FormField label="Кількість:" htmlFor="limit-select">
+                    <Select
                         id="limit-select"
+                        options={LIMIT_OPTIONS}
                         {...register('limit', { valueAsNumber: true })}
-                    >
-                        <option value={10}>10 треків</option>
-                        <option value={20}>20 треків</option>
-                        <option value={50}>50 треків</option>
-                    </select>
-                </div>
+                    />
+                </FormField>
 
-                <div className="filter-group">
-                    <label htmlFor="order-select">Сортування:</label>
-                    <select
+                <FormField label="Сортування:" htmlFor="order-select">
+                    <Select
                         id="order-select"
+                        options={SORT_OPTIONS}
                         {...register('order')}
-                    >
-                        {SORT_OPTIONS.map((opt) => (
-                            <option key={opt.value} value={opt.value}>
-                                {opt.label}
-                            </option>
-                        ))}
-                    </select>
-                </div>
+                    />
+                </FormField>
             </div>
 
             {isLoading && (
                 <div className="filter-loading-indicator">
+                    <Spinner size="sm" />
                     <small>Оновлення вибірки за фільтрами...</small>
                 </div>
             )}
-        </div>
+        </Card>
     );
 }
 
