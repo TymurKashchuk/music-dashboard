@@ -21,7 +21,7 @@ function App() {
                                 </Link>
                             </h1>
                             <p className="dashboard-subtitle">
-                                ЛР5: Глобальний стан (Redux Toolkit), обране та інтерактивна візуалізація
+                                ЛР6: Власна дизайн-система, токени та Storybook
                             </p>
                         </div>
                         <ThemeToggle />

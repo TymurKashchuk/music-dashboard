@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { Button, Card } from '../../design-system';
 import { selectChartType, setChartType } from '../../store/slices/uiSlice.js';
 import { selectIsDark } from '../../store/slices/themeSlice.js';
 import GenreChartRenderer from './GenreChartRenderer.jsx';
@@ -27,7 +28,7 @@ function GenreChart({ tracks = [] }) {
     }, [tracks]);
 
     return (
-        <div className="widget">
+        <Card>
             <div className="chart-header">
                 <div>
                     <h3>Розподіл за жанрами</h3>
@@ -38,20 +39,21 @@ function GenreChart({ tracks = [] }) {
 
                 <div className="chart-switcher" role="group" aria-label="Тип графіка">
                     {CHART_TYPES.map((item) => (
-                        <button
+                        <Button
                             key={item.value}
-                            type="button"
-                            className={`chart-switch-btn ${chartType === item.value ? 'active' : ''}`}
+                            size="sm"
+                            variant="secondary"
+                            active={chartType === item.value}
                             onClick={() => dispatch(setChartType(item.value))}
                         >
                             {item.label}
-                        </button>
+                        </Button>
                     ))}
                 </div>
             </div>
 
             <GenreChartRenderer data={chartData} type={chartType} isDark={isDark} />
-        </div>
+        </Card>
     );
 }
 

@@ -1,7 +1,9 @@
+import { useMemo } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
+import { Badge, Button, Card, DataTable } from '../../design-system';
 import { formatDuration } from '../../utils/formatters.js';
-import { SortIcon, HeartIcon } from '../../assets/icons.jsx';
+import { HeartIcon } from '../../assets/icons.jsx';
 import {
     selectFavoriteIds,
     selectFavoritesCount,
@@ -20,16 +22,68 @@ function TrackTable({
     const favoriteIds = useSelector(selectFavoriteIds);
     const favoritesCount = useSelector(selectFavoritesCount);
 
-    function handleSort(key) {
-        if (sortKey === key) {
-            onSortChange(key, sortDirection === 'asc' ? 'desc' : 'asc');
-        } else {
-            onSortChange(key, 'asc');
-        }
-    }
+    const columns = useMemo(() => [
+        {
+            key: 'favorite',
+            header: 'Обране',
+            render: (track) => {
+                const isFavorite = favoriteIds.includes(String(track.id));
+                return (
+                    <Button
+                        variant="ghost"
+                        size="sm"
+                        iconOnly
+                        active={isFavorite}
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            dispatch(toggleFavorite(track.id));
+                        }}
+                        aria-label={isFavorite ? 'Видалити з обраного' : 'Додати в обране'}
+                        title={isFavorite ? 'Видалити з обраного' : 'Додати в обране'}
+                    >
+                        <HeartIcon filled={isFavorite} />
+                    </Button>
+                );
+            },
+        },
+        {
+            key: 'title',
+            header: 'Назва',
+            sortable: true,
+            render: (track) => (
+                <Link
+                    to={`/track/${track.id}`}
+                    className="track-title-link"
+                    onClick={(e) => e.stopPropagation()}
+                >
+                    {track.title}
+                </Link>
+            ),
+        },
+        {
+            key: 'artist',
+            header: 'Виконавець',
+            sortable: true,
+        },
+        {
+            key: 'album',
+            header: 'Альбом',
+        },
+        {
+            key: 'genre',
+            header: 'Жанр',
+            render: (track) => <Badge>{track.genre}</Badge>,
+        },
+        {
+            key: 'duration',
+            header: 'Тривалість',
+            sortable: true,
+            render: (track) => formatDuration(track.duration),
+        },
+    ], [favoriteIds, dispatch]);
 
     return (
-        <div className="widget">
+        <Card>
             <div className="tracklist-header">
                 <div>
                     <h3>Каталог треків Jamendo</h3>
@@ -39,69 +93,16 @@ function TrackTable({
                 </div>
             </div>
 
-            <div className={`table-wrapper ${viewMode === 'compact' ? 'compact-table' : ''}`}>
-                <table className="tracks-table">
-                    <thead>
-                        <tr>
-                            <th>Обране</th>
-                            <th onClick={() => handleSort('title')} style={{ cursor: 'pointer' }}>
-                                Назва <SortIcon active={sortKey === 'title'} direction={sortDirection} />
-                            </th>
-                            <th onClick={() => handleSort('artist')} style={{ cursor: 'pointer' }}>
-                                Виконавець <SortIcon active={sortKey === 'artist'} direction={sortDirection} />
-                            </th>
-                            <th>Альбом</th>
-                            <th>Жанр</th>
-                            <th onClick={() => handleSort('duration')} style={{ cursor: 'pointer' }}>
-                                Тривалість <SortIcon active={sortKey === 'duration'} direction={sortDirection} />
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {tracks.map((track) => {
-                            const isFavorite = favoriteIds.includes(String(track.id));
-                            return (
-                                <tr
-                                    key={track.id}
-                                    onClick={() => navigate(`/track/${track.id}`)}
-                                    style={{ cursor: 'pointer' }}
-                                >
-                                    <td>
-                                        <button
-                                            type="button"
-                                            className={`btn-favorite ${isFavorite ? 'active' : ''}`}
-                                            onClick={(e) => {
-                                                e.stopPropagation();
-                                                dispatch(toggleFavorite(track.id));
-                                            }}
-                                            aria-label={isFavorite ? 'Видалити з обраного' : 'Додати в обране'}
-                                            title={isFavorite ? 'Видалити з обраного' : 'Додати в обране'}
-                                        >
-                                            <HeartIcon filled={isFavorite} />
-                                        </button>
-                                    </td>
-                                    <td>
-                                        <Link
-                                            to={`/track/${track.id}`}
-                                            className="track-title-link"
-                                            onClick={(e) => e.stopPropagation()}
-                                        >
-                                            {track.title}
-                                        </Link>
-                                    </td>
-                                    <td>{track.artist}</td>
-                                    <td>{track.album}</td>
-                                    <td>
-                                        <span className="kpi-tag">{track.genre}</span>
-                                    </td>
-                                    <td>{formatDuration(track.duration)}</td>
-                                </tr>
-                            );
-                        })}
-                    </tbody>
-                </table>
-            </div>
-        </div>
+            <DataTable
+                columns={columns}
+                data={tracks}
+                sortKey={sortKey}
+                sortDirection={sortDirection}
+                onSortChange={onSortChange}
+                onRowClick={(track) => navigate(`/track/${track.id}`)}
+                density={viewMode}
+            />
+        </Card>
     );
 }
 

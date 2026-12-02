@@ -1,16 +1,18 @@
 import { Link } from 'react-router-dom';
+import { Button, StatusMessage } from '../design-system';
 
 function NotFoundPage() {
     return (
-        <div className="widget status-box error not-found-box">
-            <h2>404 — Сторінку не знайдено</h2>
-            <p className="status-tip">
-                Такої адреси не існує або запитаний ресурс було переміщено.
-            </p>
-            <Link to="/" className="btn-back">
-                Повернутися на головну
-            </Link>
-        </div>
+        <StatusMessage
+            status="error"
+            title="404 — Сторінку не знайдено"
+            description="Такої адреси не існує або запитаний ресурс було переміщено."
+            action={
+                <Button as={Link} to="/" variant="secondary">
+                    Повернутися на головну
+                </Button>
+            }
+        />
     );
 }
 

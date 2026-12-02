@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
-import KpiCard from '../components/kpi/KpiCard.jsx';
+import { StatCard, StatusMessage } from '../design-system';
 import Counter from '../components/widgets/Counter.jsx';
 import ViewToggle from '../components/widgets/ViewToggle.jsx';
 import GenreChart from '../components/charts/GenreChart.jsx';
@@ -41,32 +41,29 @@ function DashboardPage() {
     return (
         <div className="dashboard-content">
             <section className="section-kpis" aria-label="KPI показники">
-                <KpiCard
+                <StatCard
                     title="Усього треків"
                     value={isLoading ? '...' : stats.totalTracks}
-                    change="Реальні дані Jamendo"
+                    meta="Реальні дані Jamendo"
                     icon={<TracksIcon />}
-                >
-                    <span className="kpi-tag">API</span>
-                </KpiCard>
+                    badge="API"
+                />
 
-                <KpiCard
+                <StatCard
                     title="Топ-виконавець"
                     value={isLoading ? '...' : stats.topArtist}
-                    change={isLoading ? '' : `${stats.topArtistCount} треки у вибірці`}
+                    meta={isLoading ? '' : `${stats.topArtistCount} треки у вибірці`}
                     icon={<ArtistIcon />}
-                >
-                    <span className="kpi-tag">Лідер</span>
-                </KpiCard>
+                    badge="Лідер"
+                />
 
-                <KpiCard
+                <StatCard
                     title="Середня тривалість"
                     value={isLoading ? '...' : stats.avgDurationFormatted}
-                    change="Середній хронометраж"
+                    meta="Середній хронометраж"
                     icon={<DurationIcon />}
-                >
-                    <span className="kpi-tag">Час</span>
-                </KpiCard>
+                    badge="Час"
+                />
             </section>
 
             <section className="section-filters" aria-label="Панель фільтрів">
@@ -80,27 +77,26 @@ function DashboardPage() {
 
             <section className="section-main" aria-label="Каталог треків">
                 {isLoading && (
-                    <div className="widget status-box">
-                        <p>Завантаження треків з Jamendo API...</p>
-                    </div>
+                    <StatusMessage
+                        status="loading"
+                        title="Завантаження треків з Jamendo API..."
+                    />
                 )}
 
                 {isError && (
-                    <div className="widget status-box error">
-                        <p>Помилка завантаження: {error}</p>
-                        <p className="status-tip">
-                            Перевірте VITE_JAMENDO_CLIENT_ID у файлі .env та підключення до Інтернету.
-                        </p>
-                    </div>
+                    <StatusMessage
+                        status="error"
+                        title={`Помилка завантаження: ${error}`}
+                        description="Перевірте VITE_JAMENDO_CLIENT_ID у файлі .env та підключення до Інтернету."
+                    />
                 )}
 
                 {isEmpty && !isLoading && (
-                    <div className="widget status-box">
-                        <p>Треків за вашим запитом не знайдено.</p>
-                        <p className="status-tip">
-                            Спробуйте змінити фільтри або скинути їх.
-                        </p>
-                    </div>
+                    <StatusMessage
+                        status="empty"
+                        title="Треків за вашим запитом не знайдено."
+                        description="Спробуйте змінити фільтри або скинути їх."
+                    />
                 )}
 
                 {isSuccess && (
