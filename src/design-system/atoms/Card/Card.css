@@ -1,0 +1,37 @@
+.ds-card {
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    transition: background-color var(--transition-base), border-color var(--transition-base);
+}
+
+.ds-card--default {
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+}
+
+.ds-card--subtle {
+    background-color: var(--color-surface-subtle);
+    border-color: var(--color-border-subtle);
+}
+
+.ds-card--danger {
+    background-color: var(--color-danger-bg);
+    border-color: var(--color-danger-border);
+    color: var(--color-danger);
+}
+
+.ds-card--padding-none {
+    padding: 0;
+}
+
+.ds-card--padding-sm {
+    padding: var(--space-3-5) var(--space-4);
+}
+
+.ds-card--padding-md {
+    padding: var(--space-4) var(--space-5);
+}
+
+.ds-card--padding-lg {
+    padding: var(--space-8) var(--space-5);
+}
