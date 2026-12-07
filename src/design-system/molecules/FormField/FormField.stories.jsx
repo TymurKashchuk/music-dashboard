@@ -6,6 +6,32 @@ export default {
     title: 'Design System/Molecules/FormField',
     component: FormField,
     tags: ['autodocs'],
+    parameters: {
+        docs: {
+            description: {
+                component:
+                    'Молекула поля форми, яка обʼєднує підпис (`label`), довільний контрол (`Input` або `Select`) і повідомлення про помилку валідації.',
+            },
+        },
+    },
+    argTypes: {
+        label: {
+            control: 'text',
+            description: 'Текст заголовка поля над елементом вводу.',
+        },
+        htmlFor: {
+            control: 'text',
+            description: 'Ідентифікатор контрола для звʼязку `<label>` із полем вводу.',
+        },
+        error: {
+            control: 'text',
+            description: 'Текст помилки валідації, який відображається під полем з `role="alert"`.',
+        },
+        children: {
+            control: false,
+            description: 'Елемент керування всередині обгортки (`Input` або `Select`).',
+        },
+    },
 };
 
 export const WithInput = {
@@ -13,6 +39,13 @@ export const WithInput = {
         label: 'Пошук треку:',
         htmlFor: 'story-search',
         children: <Input id="story-search" placeholder="Введіть назву треку..." />,
+    },
+    parameters: {
+        docs: {
+            description: {
+                story: 'Поле форми з текстовим інпутом.',
+            },
+        },
     },
 };
 
@@ -22,6 +55,13 @@ export const WithError = {
         htmlFor: 'story-search-error',
         error: 'Заборонені спецсимволи (<, >, {, })',
         children: <Input id="story-search-error" defaultValue="test<>" error />,
+    },
+    parameters: {
+        docs: {
+            description: {
+                story: 'Відображення помилки валідації під полем вводу.',
+            },
+        },
     },
 };
 
@@ -39,5 +79,12 @@ export const WithSelect = {
                 ]}
             />
         ),
+    },
+    parameters: {
+        docs: {
+            description: {
+                story: 'Комбінація `FormField` із випадаючим списком `Select`.',
+            },
+        },
     },
 };
