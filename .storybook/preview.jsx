@@ -1,4 +1,6 @@
 import '../src/design-system/tokens/tokens.css';
+import '../src/design-system/themes/dark.css';
+import '../src/design-system/themes/light.css';
 import './preview.css';
 
 const preview = {
