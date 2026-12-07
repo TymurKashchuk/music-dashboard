@@ -1,0 +1,38 @@
+[data-theme="light"] {
+    --color-bg: var(--palette-gray-50);
+    --color-surface: var(--palette-white);
+    --color-surface-subtle: var(--palette-gray-100);
+    --color-control: var(--palette-gray-200);
+    --color-control-hover: var(--palette-gray-300);
+
+    --color-border: var(--palette-gray-250);
+    --color-border-subtle: var(--palette-gray-350);
+    --color-border-strong: var(--palette-gray-400);
+
+    --color-text: var(--palette-slate-900);
+    --color-text-secondary: var(--palette-slate-700);
+    --color-text-muted: var(--palette-gray-650);
+    --color-text-placeholder: var(--palette-gray-500);
+
+    --color-primary: var(--palette-green-700);
+    --color-primary-hover: var(--palette-green-800);
+    --color-on-primary: var(--palette-white);
+    --color-primary-soft: rgba(26, 127, 55, 0.1);
+    --color-primary-soft-hover: rgba(26, 127, 55, 0.18);
+
+    --color-danger: var(--palette-red-600);
+    --color-danger-solid: var(--palette-red-600);
+    --color-danger-field: var(--palette-red-600);
+    --color-danger-bg: var(--palette-red-50);
+    --color-danger-border: var(--palette-red-200);
+    --color-danger-border-subtle: var(--palette-red-200);
+    --color-on-danger: var(--palette-white);
+
+    --color-link: var(--palette-blue-600);
+    --color-link-hover: var(--palette-blue-700);
+
+    --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.12);
+    --focus-ring-primary: 0 0 0 2px rgba(26, 127, 55, 0.2);
+    --focus-ring-danger: 0 0 0 2px rgba(198, 40, 40, 0.2);
+}

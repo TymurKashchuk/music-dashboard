@@ -1,52 +1,52 @@
 :root {
-    --palette-white: #ffffff;
-    --palette-black: #000000;
+    --palette-white: rgba(255, 255, 255, 1);
+    --palette-black: rgba(0, 0, 0, 1);
 
-    --palette-gray-50: #f5f6f8;
-    --palette-gray-100: #f6f8fa;
-    --palette-gray-150: #f1f3f5;
-    --palette-gray-200: #e9ecef;
-    --palette-gray-250: #e2e5ea;
-    --palette-gray-300: #dee2e6;
-    --palette-gray-350: #d0d7de;
-    --palette-gray-400: #ced4da;
-    --palette-gray-500: #a0a0a0;
-    --palette-gray-550: #666666;
-    --palette-gray-600: #606770;
-    --palette-gray-650: #57606a;
-    --palette-gray-700: #495057;
-    --palette-gray-750: #3e3e3e;
-    --palette-gray-800: #383838;
-    --palette-gray-825: #333333;
-    --palette-gray-850: #2e2e2e;
-    --palette-gray-875: #2a2a2a;
-    --palette-gray-900: #242424;
-    --palette-gray-925: #1e1e1e;
-    --palette-gray-950: #121212;
+    --palette-gray-50: rgba(245, 246, 248, 1);
+    --palette-gray-100: rgba(246, 248, 250, 1);
+    --palette-gray-150: rgba(241, 243, 245, 1);
+    --palette-gray-200: rgba(233, 236, 239, 1);
+    --palette-gray-250: rgba(226, 229, 234, 1);
+    --palette-gray-300: rgba(222, 226, 230, 1);
+    --palette-gray-350: rgba(208, 215, 222, 1);
+    --palette-gray-400: rgba(206, 212, 218, 1);
+    --palette-gray-500: rgba(160, 160, 160, 1);
+    --palette-gray-550: rgba(102, 102, 102, 1);
+    --palette-gray-600: rgba(96, 103, 112, 1);
+    --palette-gray-650: rgba(87, 96, 106, 1);
+    --palette-gray-700: rgba(73, 80, 87, 1);
+    --palette-gray-750: rgba(62, 62, 62, 1);
+    --palette-gray-800: rgba(56, 56, 56, 1);
+    --palette-gray-825: rgba(51, 51, 51, 1);
+    --palette-gray-850: rgba(46, 46, 46, 1);
+    --palette-gray-875: rgba(42, 42, 42, 1);
+    --palette-gray-900: rgba(36, 36, 36, 1);
+    --palette-gray-925: rgba(30, 30, 30, 1);
+    --palette-gray-950: rgba(18, 18, 18, 1);
 
-    --palette-slate-900: #1a1a1a;
-    --palette-slate-800: #212529;
-    --palette-slate-700: #24292f;
-    --palette-gray-light-text: #e0e0e0;
+    --palette-slate-900: rgba(26, 26, 26, 1);
+    --palette-slate-800: rgba(33, 37, 41, 1);
+    --palette-slate-700: rgba(36, 41, 47, 1);
+    --palette-gray-light-text: rgba(224, 224, 224, 1);
 
-    --palette-green-400: #1fdf64;
-    --palette-green-500: #1ed760;
-    --palette-green-700: #1a7f37;
-    --palette-green-800: #15692d;
+    --palette-green-400: rgba(31, 223, 100, 1);
+    --palette-green-500: rgba(30, 215, 96, 1);
+    --palette-green-700: rgba(26, 127, 55, 1);
+    --palette-green-800: rgba(21, 105, 45, 1);
 
-    --palette-red-50: #ffebee;
-    --palette-red-200: #ef9a9a;
-    --palette-red-300: #ff8a80;
-    --palette-red-400: #ff5252;
-    --palette-red-600: #c62828;
-    --palette-red-700: #b3261e;
-    --palette-red-900: #4a2828;
-    --palette-red-950: #241414;
+    --palette-red-50: rgba(255, 235, 238, 1);
+    --palette-red-200: rgba(239, 154, 154, 1);
+    --palette-red-300: rgba(255, 138, 128, 1);
+    --palette-red-400: rgba(255, 82, 82, 1);
+    --palette-red-600: rgba(198, 40, 40, 1);
+    --palette-red-700: rgba(179, 38, 30, 1);
+    --palette-red-900: rgba(74, 40, 40, 1);
+    --palette-red-950: rgba(36, 20, 20, 1);
 
-    --palette-blue-300: #79b8ff;
-    --palette-blue-400: #4da6ff;
-    --palette-blue-600: #0969da;
-    --palette-blue-700: #0550ae;
+    --palette-blue-300: rgba(121, 184, 255, 1);
+    --palette-blue-400: rgba(77, 166, 255, 1);
+    --palette-blue-600: rgba(9, 105, 218, 1);
+    --palette-blue-700: rgba(5, 80, 174, 1);
 
     --space-0-5: 2px;
     --space-1: 4px;
@@ -88,80 +88,4 @@
     --transition-base: 0.2s ease;
 
     --container-max-width: 900px;
-
-    --color-bg: var(--palette-gray-950);
-    --color-surface: var(--palette-gray-925);
-    --color-surface-subtle: var(--palette-gray-900);
-    --color-control: var(--palette-gray-875);
-    --color-control-hover: var(--palette-gray-800);
-
-    --color-border: var(--palette-gray-850);
-    --color-border-subtle: var(--palette-gray-825);
-    --color-border-strong: var(--palette-gray-750);
-
-    --color-text: var(--palette-white);
-    --color-text-secondary: var(--palette-gray-light-text);
-    --color-text-muted: var(--palette-gray-500);
-    --color-text-placeholder: var(--palette-gray-550);
-
-    --color-primary: var(--palette-green-500);
-    --color-primary-hover: var(--palette-green-400);
-    --color-on-primary: var(--palette-gray-950);
-    --color-primary-soft: rgba(30, 215, 96, 0.12);
-    --color-primary-soft-hover: rgba(30, 215, 96, 0.22);
-
-    --color-danger: var(--palette-red-300);
-    --color-danger-solid: var(--palette-red-700);
-    --color-danger-field: var(--palette-red-400);
-    --color-danger-bg: var(--palette-red-950);
-    --color-danger-border: var(--palette-red-700);
-    --color-danger-border-subtle: var(--palette-red-900);
-    --color-on-danger: var(--palette-white);
-
-    --color-link: var(--palette-blue-400);
-    --color-link-hover: var(--palette-blue-300);
-
-    --shadow-sm: none;
-    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
-    --focus-ring-primary: 0 0 0 2px rgba(30, 215, 96, 0.2);
-    --focus-ring-danger: 0 0 0 2px rgba(255, 82, 82, 0.2);
-}
-
-[data-theme="light"] {
-    --color-bg: var(--palette-gray-50);
-    --color-surface: var(--palette-white);
-    --color-surface-subtle: var(--palette-gray-100);
-    --color-control: var(--palette-gray-200);
-    --color-control-hover: var(--palette-gray-300);
-
-    --color-border: var(--palette-gray-250);
-    --color-border-subtle: var(--palette-gray-350);
-    --color-border-strong: var(--palette-gray-400);
-
-    --color-text: var(--palette-slate-900);
-    --color-text-secondary: var(--palette-slate-700);
-    --color-text-muted: var(--palette-gray-650);
-    --color-text-placeholder: var(--palette-gray-500);
-
-    --color-primary: var(--palette-green-700);
-    --color-primary-hover: var(--palette-green-800);
-    --color-on-primary: var(--palette-white);
-    --color-primary-soft: rgba(26, 127, 55, 0.1);
-    --color-primary-soft-hover: rgba(26, 127, 55, 0.18);
-
-    --color-danger: var(--palette-red-600);
-    --color-danger-solid: var(--palette-red-600);
-    --color-danger-field: var(--palette-red-600);
-    --color-danger-bg: var(--palette-red-50);
-    --color-danger-border: var(--palette-red-200);
-    --color-danger-border-subtle: var(--palette-red-200);
-    --color-on-danger: var(--palette-white);
-
-    --color-link: var(--palette-blue-600);
-    --color-link-hover: var(--palette-blue-700);
-
-    --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.12);
-    --focus-ring-primary: 0 0 0 2px rgba(26, 127, 55, 0.2);
-    --focus-ring-danger: 0 0 0 2px rgba(198, 40, 40, 0.2);
 }
